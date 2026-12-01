@@ -178,7 +178,7 @@ body{
 }
 .remember_hint { margin-top: 4px; color: #475569; font-size: .8rem; line-height: 1.6; }
 
-/* Account recovery matches the admin flow and resident login theme. */
+
 .password_reset { margin-top:16px; color:#193858; font-size:14px; }
 .password_reset summary { cursor:pointer; font-weight:600; width:fit-content; margin:auto; }
 .password_reset form { margin-top:12px; padding:16px; border:1px solid #d7e2ef; border-radius:12px; background:#f7f9fc; }
@@ -195,7 +195,7 @@ body{
 
 .logo_box.project_logo { width:120px; height:120px; object-fit:contain; background:#fff; border:0; border-radius:0; display:block; }
 
-/* Visible before sign-in; informational rather than an error or consent gate. */
+
 .prototype_notice {
     margin: 0 0 18px;
     padding: 12px 14px;
@@ -220,7 +220,7 @@ body{
     overflow-wrap: anywhere;
 }
 
-/* Prototype guidance follows the existing navy and amber authentication theme. */
+
 .system_title { line-height:1.5; overflow-wrap:anywhere; }
 .prototype_notice h2 { font-size:13px; line-height:1.5; }
 .test_password_hint {
