@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Prototype – Resident Accounts</title>
+    <link rel="stylesheet" href="style_admin.css">
+<link rel="stylesheet" href="../interface/notifications.css">
+    <link rel="icon" type="image/svg+xml" href="../interface/assets/project-icon.svg">
+</head>
+<body data-report-page>
+
+     <style>
+        :root { font-family: Arial, sans-serif; color: #172033; background: #f4f7fb; }
+        * { box-sizing: border-box; }
+        main { max-width: 1150px; margin: 0 auto; }
+        h1 { margin: 0 0 6px; }
+        .subtitle { margin: 0 0 24px; color: #667085; }
+        .panel { background: #fff; border: 1px solid #e3e8ef; border-radius: 12px; padding: 22px; margin-bottom: 20px; box-shadow: 0 3px 12px #1720330a; }
+        h2 { font-size: 18px; margin: 0 0 18px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        input, select { width: 100%; padding: 10px 11px; border: 1px solid #cbd3df; border-radius: 7px; font: inherit; background: #fff; }
+       .primary { margin-top: 16px; background: #2563eb; color: #fff; }
+        .secondary { background: #eef2f7; color: #344054; }
+        .danger { background: #fff1f0; color: #b42318; padding: 7px 10px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .toolbar h2 { margin: 0; }
+        .toolbar input { max-width: 280px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 12px 10px; border-bottom: 1px solid #edf0f4; white-space: nowrap; }
+        th { color: #667085; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+        .status { display: inline-block; padding: 4px 9px; border-radius: 20px; background: #ecfdf3; color: #027a48; font-size: 12px; }
+        .empty { color: #667085; text-align: center; padding: 28px; }
+        #form-message { min-height: 18px; color: #b42318; font-size: 13px; margin: 10px 0 0; }
+        @media (max-width: 760px) { body { padding: 22px 14px 22px 84px; } .side_bar { width: 68px; height: 100vh; flex-basis: 68px; padding: 18px 8px; } .center_icon, .logout_link { justify-content: center; padding: 10px 8px; } .center_icon p, .logout_link span { display: none; } }
+        @media (max-width: 560px) { .panel { padding: 16px; } .toolbar { align-items: stretch; flex-direction: column; } .toolbar input { max-width: none; } }
+    </style>
+
+    <header class="dashboard_header">
+        <div class="header_logo_placeholder"><img src="../interface/assets/project-icon.svg" alt="" class="brand_icon"></div>
+                <div class="header_title_block">
+                    <h1>Odiongan Municipal Reporting App</h1>
+                </div>
+    </header>
+
+    <section class="side_bar">
+        <div class="nav_nemu">
+            <a href="dashboard.html" class="center_icon">
+                <img src="assets_admin/home (2).png" alt="icon" class="nav_icon">
+                <p  class="nav_icon">Dashboard</p>
+            </a>
+
+            <a href="report_management.html" class="center_icon" >
+                <img src="assets_admin/document.png" alt="icon" class="nav_icon">
+                <p class="nav_icon">Report management</p>
+            </a>
+
+            <a href="analytics.html" class="center_icon" >
+                <img src="assets_admin/data-management (1).png" alt="icon" class="nav_icon">
+                <p class="nav_icon" >Analytics</p>
+            </a>
+
+            <a href="admin_announcement.html" class="center_icon" >
+                <img src="assets_admin/megaphone (1).png" alt="icon" class="nav_icon" >
+                <p class="nav_icon" >Announcement</p>
+            </a>
+
+             <a href="resident_accounts.html" class="center_icon active" >
+                <img src="assets_admin/group.png" alt="" class="nav_icon">
+                <p class="nav_icon" style="color: orange;">Resident Accounts</p>
+            </a>
+
+            <a href="employees.html" class="center_icon">
+                <img src="../interface/assets/account_gray.jpeg" alt="" class="nav_icon">
+                <p class="nav_icon">Employee Accounts</p>
+            </a>
+        </div>
+        <div class="logout_container">
+        <a href="#" class="logout_link" onclick="handleLogout(event)">
+            <img src="assets_admin/Picture1.png" alt="Logout Icon" class="logout_icon">
+            <span>Log-out</span>
+        </a>
+    </div>
+    </section>
+
+<main class="main_content employee_page">
+    <section class="panel" aria-labelledby="list-title">
+        <div class="toolbar">
+            <h2 id="list-title">Accounts <span id="account-count">(0)</span></h2>
+            <input id="account-search" type="search" placeholder="Search name, email, or unit" aria-label="Search resident accounts">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Unit / address</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="resident-list"><tr><td class="empty" colspan="5">No resident accounts yet.</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="admin_login/login_as_admin.js"></script>
+</body>
+</html>

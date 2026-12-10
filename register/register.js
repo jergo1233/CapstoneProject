@@ -76,3 +76,18 @@ document.getElementById("registerForm").addEventListener("submit", async (event)
         button.disabled = false;
     }
 });
+
+const barangays = [
+    "Amatong","Anahao","Bangon","Batiano","Budiong","Canduyong","Dapawan","Gabawan","Libertad","Ligaya","Liwanag","Liwayway","Malilico","Mayha","Panique","Pato-o","Poctoy","Progreso Este","Progreso Weste","Rizal","Tabing Dagat","Tabobo-an","Tuburan","Tumingad","Tulay"
+];
+const barangayInput = document.getElementById('barangayInput');
+const registerForm = document.getElementById('registerForm');
+registerForm.addEventListener('submit', function(e) {
+    if (!barangays.includes(barangayInput.value)) {
+        e.preventDefault();
+        barangayInput.setCustomValidity('Please select a valid barangay from the list.');
+        barangayInput.reportValidity();
+    } else {
+        barangayInput.setCustomValidity('');
+    }
+});
