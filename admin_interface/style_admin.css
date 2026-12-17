@@ -196,9 +196,9 @@ para sa reports table */
   border-collapse: collapse;
   text-align: left;
   font-size: 14px;
-  table-layout: fixed; 
+  table-layout: fixed;
   
-  border: 1px solid #e2e8f0; 
+  border: 1px solid #e2e8f0;
 }
 
 .pro-table th {
@@ -295,7 +295,7 @@ para sa reports table */
   background: #ffffff;
   background: #ffffff;
   width: 90%;
-  max-width: 560px; 
+  max-width: 560px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
@@ -337,7 +337,7 @@ para sa reports table */
   color: #64748b !important;
   line-height: 1 !important;
   padding: 4px 8px !important;
-  margin-left: auto !important; 
+  margin-left: auto !important;
   transition: color 0.2s ease;
 }
 
@@ -350,12 +350,12 @@ para sa reports table */
   color: #334155;
   line-height: 1.6;
   overflow-y: auto;
-  padding-right: 4px; 
+  padding-right: 4px;
 }
 
 .modal-desc-text {
   margin: 0 0 16px 0;
-  white-space: pre-wrap; 
+  white-space: pre-wrap;
   word-break: break-word;
 }
 
@@ -593,8 +593,8 @@ font-size: 1.1rem;
   
 }
 .desc_report_management {
-  white-space: pre-wrap;     
-  word-break: break-word;    
+  white-space: pre-wrap;
+  word-break: break-word;
   overflow-wrap: break-word;
 }
 
@@ -603,18 +603,18 @@ font-size: 1.1rem;
 /* ======================analytics======================= */
 /* Analytics Layout */
 .main_content {
-  margin-left: 246px; 
+  margin-left: 246px;
   padding: 24px;
-  padding-top: 100px;  
+  padding-top: 100px;
   min-height: 100vh;
   box-sizing: border-box;
 }
 
 .analytics_top_bar {
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   align-items: center;
-  position: relative;     
+  position: relative;
   margin-bottom: 20px;
   width: 100%;
 }
@@ -626,7 +626,7 @@ font-size: 1.1rem;
 }
 
 .btn_export {
-  position: absolute;     
+  position: absolute;
   right: 0;
   background-color: #6c7684;
   color: #fff;
@@ -674,19 +674,19 @@ font-size: 1.1rem;
 
 .category_chart_box {
   position: relative;
-  height: 250px; 
+  height: 250px;
   width: 100%;
 }
 .stat_cards_group {
   display: flex;
   gap: 12px;
-  align-items: center; 
+  align-items: center;
   justify-content: flex-start;
 }
 
 .stat_card {
-  width: 90px;          
-  height: 90px;        
+  width: 90px;
+  height: 90px;
   background: #e2e8f0;
   border-radius: 12px;
   padding: 8px;
@@ -699,13 +699,13 @@ font-size: 1.1rem;
 }
 
 .stat_card .stat_label {
-  font-size: 0.75rem;  
+  font-size: 0.75rem;
   font-weight: 600;
   color: #000000;
 }
 
 .stat_card h2 {
-  font-size: 1.4rem;    
+  font-size: 1.4rem;
   margin: 4px 0 0 0;
   color: #090707;
 }
@@ -728,7 +728,7 @@ font-size: 1.1rem;
 
 .canvas_scroll_wrapper {
   position: relative;
-  height: 260px; 
+  height: 260px;
   width: 100%;
 }
 #categoryChart, #barangayChart {
@@ -1106,15 +1106,15 @@ font-size: 1.1rem;
 
 /* Siguraduhing may relative position ang sidebar */
 .sidebar {
-    position: relative; 
-    min-height: 100vh;  
-    padding-bottom: 70px; 
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 70px;
 }
 
 /* Logout Container: Nakapako sa pinakababa at naka-center */
 .logout_container {
     position: absolute;
-    bottom: 20px;      
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
@@ -1127,7 +1127,7 @@ font-size: 1.1rem;
     display: inline-flex;
     margin-left: 30px;
     gap: 10px;
-    background: none !important; 
+    background: none !important;
     border: none;
     text-decoration: none;
     color: #333;
@@ -1472,6 +1472,13 @@ font-size: 1.1rem;
 .employee_page button:disabled { opacity: .55; cursor: default; }
 .employee_page :is(button,input):focus-visible { outline: 3px solid #eda344; outline-offset: 2px; }
 .employee_table_scroll { overflow-x: auto; }
+.residents_page [hidden] { display: none !important; }
+.residents_page .summary_heading { align-items: center; gap: 16px; }
+.residents_page .resident_filters { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(200px, 1fr); gap: 16px; margin: 18px 0; }
+.residents_page .resident_filters label { display: grid; gap: 8px; font-weight: 600; color: #173858; }
+.residents_page .resident_filters input, .residents_page .resident_filters select { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #bacbdf; border-radius: 10px; background: #fff; font: inherit; }
+.residents_page :is(button, input, select):focus-visible { outline: 3px solid #eda344; outline-offset: 2px; }
+.residents_page .employee_table td { overflow-wrap: anywhere; }
 .employee_table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; }
 .employee_table th { background: #f1f5fa; color: #173858; }
 .employee_table th, .employee_table td { padding: 14px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
@@ -1499,6 +1506,7 @@ font-size: 1.1rem;
 @media (max-width: 779px) {
   .main_content.employee_page { margin: 0; width: 100%; padding: 16px; }
   .employee_form { grid-template-columns: minmax(0, 1fr); }
+  .residents_page .resident_filters { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Report processing actions and notices override the shared dialog styles. */

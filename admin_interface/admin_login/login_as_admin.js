@@ -6,7 +6,8 @@ const isLoginPage = Boolean(document.getElementById('admin_email'));
 const loginPath = shortRoutes ? '/admin' : 'admin_login/admin.html';
 if (shortRoutes) {
     const routes = { 'dashboard.html': '/admin/dashboard', 'report_management.html': '/admin/reports',
-        'employees.html': '/admin/employees', 'analytics.html': '/admin/analytics', 'admin_announcement.html': '/admin/announcements' };
+        'employees.html': '/admin/employees', 'residents.html': '/admin/residents',
+        'analytics.html': '/admin/analytics', 'admin_announcement.html': '/admin/announcements' };
     document.querySelectorAll('a[href]').forEach(link => {
         const route = routes[link.getAttribute('href')];
         if (route) link.setAttribute('href', route);

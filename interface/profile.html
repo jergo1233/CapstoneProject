@@ -43,6 +43,28 @@
                     <div class="badge-brgy" data-fb-field="homeBarangay"></div>
                 </div>
                 <div class="profile_actions">
+                    <button type="button" class="profile_menu" id="editProfileButton" aria-expanded="false" aria-controls="editProfilePanel" disabled>
+                        <span>Edit profile</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                    <section id="editProfilePanel" class="profile_edit_panel" hidden aria-labelledby="editProfileHeading">
+                        <h2 id="editProfileHeading">Edit profile</h2>
+                        <form id="editProfileForm">
+                            <label for="editFullName">Full name</label>
+                            <input id="editFullName" name="fullName" type="text" maxlength="200" autocomplete="name" required>
+                            <label for="editHomeBarangay">Home barangay</label>
+                            <select id="editHomeBarangay" name="homeBarangay" required></select>
+                            <button type="submit" id="saveProfileButton">Save profile</button>
+                        </form>
+                        <form id="editEmailForm">
+                            <label for="editEmail">Email address</label>
+                            <input id="editEmail" name="email" type="email" autocomplete="email" required>
+                            <p>We’ll send a verification link to the new address. Your sign-in email changes only after you verify it.</p>
+                            <button type="submit" id="sendEmailVerificationButton">Send verification email</button>
+                        </form>
+                        <p id="editProfileFeedback" role="status" aria-live="polite" hidden></p>
+                        <button type="button" id="cancelProfileEdit">Done</button>
+                    </section>
                     <button type="button" class="profile_menu" id="residentLogout" disabled>
                         <span>Log out</span>
                         <span aria-hidden="true">→</span>

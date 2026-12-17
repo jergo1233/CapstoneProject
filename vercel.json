@@ -25,6 +25,10 @@
     {
       "source": "/admin/employees",
       "destination": "/admin_interface/employees.html"
+    },
+    {
+      "source": "/admin/residents",
+      "destination": "/admin_interface/residents.html"
     }
   ],
   "redirects": [
@@ -56,6 +60,11 @@
     {
       "source": "/admin/employees/",
       "destination": "/admin/employees",
+      "permanent": false
+    },
+    {
+      "source": "/admin/residents/",
+      "destination": "/admin/residents",
       "permanent": false
     }
   ]

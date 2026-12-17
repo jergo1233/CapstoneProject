@@ -195,43 +195,5 @@ body{
 
 .logo_box.project_logo { width:120px; height:120px; object-fit:contain; background:#fff; border:0; border-radius:0; display:block; }
 
-
-.prototype_notice {
-    margin: 0 0 18px;
-    padding: 12px 14px;
-    border: 1px solid #edcfaa;
-    border-left: 4px solid #d58a32;
-    border-radius: 12px;
-    background: #fff8ee;
-    text-align: left;
-}
-.prototype_notice h2 {
-    margin: 0 0 6px;
-    color: #193858;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-.prototype_notice p {
-    margin: 0;
-    color: #475569;
-    font-size: 13px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-
 .system_title { line-height:1.5; overflow-wrap:anywhere; }
-.prototype_notice h2 { font-size:13px; line-height:1.5; }
-.test_password_hint {
-    margin: 10px 0 16px;
-    padding: 10px 12px;
-    border: 1px solid #d7e2ef;
-    border-radius: 10px;
-    background: #f7f9fc;
-    color: #334155;
-    font-size: 13px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
 .password_reset .reset_heading { margin:0 0 8px; color:#193858; font-size:14px; line-height:1.5; }

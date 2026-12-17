@@ -1816,6 +1816,16 @@ body {
 .profile_actions { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; }
 .profile_actions .profile_menu { flex: 1; margin: 0; min-height: 46px; border-radius: 10px; padding: 12px 18px; }
 .profile_actions #residentLogout { color: #912c2c; background: #fff2f2; border: 1px solid #edc5c5; }
+.profile_actions #editProfileButton { color: #1e3a5f; background: #f3f7fc; border: 1px solid #cfdae8; }
+.profile_edit_panel { width: 100%; max-width: 620px; margin: 0; padding: 22px; border: 1px solid #dce3ed; border-radius: 14px; background: #fff; box-sizing: border-box; }
+.profile_edit_panel h2 { margin: 0 0 18px; font-size: 1.2rem; }
+.profile_edit_panel form { display: grid; gap: 9px; margin: 0 0 22px; }
+.profile_edit_panel label { font-weight: 600; color: #334155; }
+.profile_edit_panel input, .profile_edit_panel select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; box-sizing: border-box; }
+.profile_edit_panel form button, #cancelProfileEdit { min-height: 44px; border: 0; border-radius: 9px; padding: 10px 15px; background: #1d4ed8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.profile_edit_panel form p { margin: 0 0 6px; color: #64748b; font-size: .9rem; line-height: 1.5; }
+#editProfileFeedback { padding: 12px; border-radius: 8px; background: #f1f5f9; line-height: 1.5; }
+#editProfileFeedback[hidden], .profile_edit_panel[hidden] { display: none !important; }
 .signed_out_page { padding: 24px; background: #eef3f9; }
 .signed_out_card { width: min(100%, 440px); padding: 36px 28px; border: 1px solid #dce3ed; border-radius: 22px; background: #fff; box-shadow: 0 12px 36px #1e293b0d; text-align: center; }
 .signed_out_icon { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 16px; }

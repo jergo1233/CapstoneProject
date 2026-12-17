@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        if (/^\/admin(?:\/|$)/.test(location.pathname)) {
+            const base = document.createElement('base');
+            base.href = '/admin_interface/';
+            document.head.append(base);
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Prototype – Registered Residents</title>
+    <link rel="stylesheet" href="style_admin.css">
+    <link rel="stylesheet" href="../interface/notifications.css">
+    <link rel="icon" type="image/svg+xml" href="../interface/assets/project-icon.svg">
+</head>
+<body data-report-page>
+    <header class="dashboard_header">
+        <div class="header_logo_placeholder"><img src="../interface/assets/project-icon.svg" alt="" class="brand_icon"></div>
+        <div class="header_title_block">
+            <h1>Odiongan Municipal Reporting App - Capstone Prototype</h1>
+            <p>Odiongan, Romblon</p>
+        </div>
+    </header>
+    <section class="side_bar">
+        <div class="nav_nemu">
+            <a href="dashboard.html" class="center_icon"><img src="assets_admin/home.png" alt="" class="nav_icon"><p class="nav_icon">Dashboard</p></a>
+            <a href="report_management.html" class="center_icon"><img src="assets_admin/document.png" alt="" class="nav_icon"><p class="nav_icon">Report management</p></a>
+            <a href="analytics.html" class="center_icon"><img src="assets_admin/data-management (1).png" alt="" class="nav_icon"><p class="nav_icon">Analytics</p></a>
+            <a href="admin_announcement.html" class="center_icon"><img src="assets_admin/megaphone (1).png" alt="" class="nav_icon"><p class="nav_icon">Announcement</p></a>
+            <a href="residents.html" class="center_icon active" aria-current="page"><img src="../interface/assets/account_gray.jpeg" alt="" class="nav_icon"><p class="nav_icon active_color">Registered Residents</p></a>
+            <a href="employees.html" class="center_icon" data-employee-nav hidden><img src="../interface/assets/account_gray.jpeg" alt="" class="nav_icon"><p class="nav_icon">Employee Accounts</p></a>
+        </div>
+        <div class="logout_container">
+            <a href="#" class="logout_link" onclick="handleLogout(event)"><img src="assets_admin/Picture1.png" alt="" class="logout_icon"><span>Log-out</span></a>
+        </div>
+    </section>
+    <main class="main_content employee_page residents_page">
+        <div class="summary_heading"><div><h1>Registered Residents</h1><p>View resident account details recorded in the system.</p></div></div>
+        <p id="residentsFeedback" class="admin_notice" role="status" aria-live="polite">Checking admin access…</p>
+        <section id="residentsPanel" class="employee_card" aria-labelledby="residentsTitle" hidden>
+            <div class="summary_heading">
+                <div><h2 id="residentsTitle">Resident accounts</h2><p id="residentsCount" class="employee_hint">Loading residents…</p></div>
+                <button type="button" id="residentsRefresh">Refresh list</button>
+            </div>
+            <div class="resident_filters">
+                <label>Search residents<input id="residentSearch" type="search" autocomplete="off" placeholder="Name or email"></label>
+                <label>Barangay<select id="residentBarangay"><option value="">All barangays</option></select></label>
+            </div>
+            <div class="employee_table_scroll">
+                <table class="employee_table">
+                    <thead><tr><th scope="col">Resident</th><th scope="col">Home barangay</th><th scope="col">Date registered</th></tr></thead>
+                    <tbody id="residentsList"></tbody>
+                </table>
+            </div>
+            <p id="residentsEmpty" class="employee_hint" hidden>No residents match these filters.</p>
+        </section>
+    </main>
+    <script type="module" src="residents.js"></script>
+    <script type="module" src="admin_login/login_as_admin.js"></script>
+    <script type="module" src="admin-tooltips.js"></script>
+    <script type="module" src="../firebase/notifications-ui.js"></script>
+    <script type="module" src="employee-access.js"></script>
+</body>
+</html>

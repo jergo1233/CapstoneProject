@@ -4,21 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="MUA49XC9cJXODoE6mYGc4M4wHE-X-MGsRQqM7hACYBo" />
-    <title>Capstone Prototype – Resident Login</title>
+    <title>Odiongan Municipal Reporting App – Resident Login</title>
     <link rel="stylesheet" href="login/login.css">
     <link rel="icon" type="image/svg+xml" href="interface/assets/project-icon.svg">
 </head>
 <body>
 
 <div class="login_card">
-    <img class="logo_box project_logo" src="interface/assets/project-icon.svg" alt="Academic capstone prototype logo">
-    <p class="system_title">Odiongan Municipal Reporting App - Capstone Prototype</p>
+    <img class="logo_box project_logo" src="interface/assets/project-icon.svg" alt="Odiongan Municipal Reporting App logo">
+    <p class="system_title">Odiongan Municipal Reporting App</p>
     <p class="subtitle">Log into your account</p>
-
-    <aside class="prototype_notice" aria-labelledby="prototypeTitle">
-        <h2 id="prototypeTitle">ACADEMIC CAPSTONE PROTOTYPE</h2>
-        <p>This website was developed by BSIT students for academic testing and evaluation. It is not an official online service of the Municipality of Odiongan and has not been formally deployed by the LGU.</p>
-    </aside>
 
 <form id="loginForm">
         <div class="input_group">
@@ -26,7 +21,7 @@
         </div>
 
         <div class="input_group">
-            <input type="password" id="password" aria-describedby="testPasswordHint" name="password" class="password-input" placeholder="Password" autocomplete="current-password" required>
+            <input type="password" id="password" name="password" class="password-input" placeholder="Password" autocomplete="current-password" required>
 
             <button
                 type="button" class="toggle_password" id="togglePassword">
@@ -34,7 +29,6 @@
             </button>
        
         </div>
-    <p id="testPasswordHint" class="test_password_hint">For testing, please use a test password. Do not reuse your Google, Facebook, email, school, or other account passwords.</p>
         <div class="remember_panel">
             <label class="remember_device" for="rememberDevice">
                 <input id="rememberDevice" type="checkbox" aria-describedby="rememberHint">
@@ -50,8 +44,8 @@
     <details class="password_reset" id="passwordReset">
         <summary>Forgot password?</summary>
         <form id="passwordResetForm">
-            <h2 class="reset_heading">Capstone Prototype — Password Recovery</h2>
-            <p>Request a reset link for your academic prototype account. This is not an official Municipality of Odiongan password-recovery service.</p>
+            <h2 class="reset_heading">Password recovery</h2>
+            <p>Request a password reset link for your account.</p>
             <div class="input_group">
                 <label for="resetEmail">Email address</label>
                 <input type="email" id="resetEmail" autocomplete="email" maxlength="254" required>

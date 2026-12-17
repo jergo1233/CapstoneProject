@@ -22,6 +22,21 @@ service cloud.firestore {
         && request.resource.data.emailAddress == request.auth.token.email
         && request.resource.data.role == 'Resident'
         && request.resource.data.dateRegistered == request.time;
+      allow update: if own(uid)
+        && resource.data.role == 'Resident'
+        && request.resource.data.role == 'Resident'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'homeBarangay', 'emailAddress'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 200
+        && request.resource.data.homeBarangay in [
+          'Amatong', 'Anahao', 'Bangon', 'Batiano', 'Budiong', 'Canduyong', 'Dapawan',
+          'Gabawan', 'Libertad', 'Ligaya', 'Liwanag', 'Liwayway', 'Malilico', 'Mayha',
+          'Panique', 'Pato-o', 'Poctoy', 'Progreso Este', 'Progreso Weste', 'Rizal',
+          'Tabing Dagat', 'Tabobo-an', 'Tuburan', 'Tumingad', 'Tulay']
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['emailAddress'])
+          || (request.auth.token.email_verified == true
+            && request.resource.data.emailAddress == request.auth.token.email));
     }
     match /admins/{uid} {
       allow get: if own(uid);
