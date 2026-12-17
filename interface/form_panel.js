@@ -15,6 +15,8 @@ const list = document.getElementById('reports_list');
 const historyFeedback = document.getElementById('history_feedback');
 const retry = document.getElementById('reports_retry');
 const feedback = document.getElementById('form_feedback');
+const successDialog = document.getElementById('report_success_dialog');
+const successMessage = document.getElementById('report_success_message');
 const overlay = document.getElementById('form_overlay');
 const formPanel = document.getElementById('form_panel');
 const details = document.getElementById('details_panel');
@@ -109,6 +111,8 @@ function closePanels(force = false) {
 window.toggleFormView = show => show ? showPanel(formPanel) : closePanels();
 window.closeAllModals = () => closePanels();
 window.closeDetailsModal = () => closePanels();
+document.getElementById('report_success_done').addEventListener('click', () => successDialog.close());
+successDialog.addEventListener('close', () => closePanels());
 
 function statusClass(status) {
     return ({ Received: 'badge_received', 'For Verification': 'badge_verification', Referred: 'badge_referral',
@@ -165,6 +169,7 @@ function renderReports(items) {
 }
 function clearPrivateData() {
     reports.clear(); list.replaceChildren();
+    if (successDialog.open) successDialog.close();
     const link = document.getElementById('detail_map_link');
     link.hidden = true; link.removeAttribute('href');
     for (const id of ['detail_report_id', 'detail_category', 'detail_location', 'detail_description', 'detail_status', 'detail_attachments', 'detail_processing']) document.getElementById(id).textContent = '';
@@ -236,8 +241,10 @@ form.addEventListener('submit', async event => {
         const { auth } = await getServices();
         if (auth.currentUser?.uid !== result.uid || ownerUid !== submissionUid) return;
         form.reset(); reportMap.reset();
-        noticeTone(feedback, result.photoFailed ? 'pending' : 'success');
-        feedback.textContent = `Report submitted. Reference: ${result.id}. Status: Received.` + (result.photoFailed ? ' Your photo upload was not confirmed. Open View Details to reload or retry the photo; do not submit another report.' : '');
+        feedback.hidden = true;
+        feedback.textContent = '';
+        successMessage.textContent = `Reference: ${result.id}. Status: Received.` + (result.photoFailed ? ' Your report was saved, but the photo upload was not confirmed. Open View Details to reload or retry the photo; do not submit another report.' : '');
+        successDialog.showModal();
     } catch (error) {
         if (ownerUid !== submissionUid) return;
         feedback.classList.add('error'); noticeTone(feedback, 'error'); feedback.textContent = reportError(error);
